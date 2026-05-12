@@ -8,7 +8,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--preset",
         type=str,
-        choices=['clean_mlo', 'classic_segment', 'morph_then_segment'],
+        choices=AVAILABLE_PRESETS,
         help="Run a predefined pipeline (overrides individual flags)"
     )
     
@@ -30,3 +30,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--show", action="store_true", help="Display processed image")
     
     return parser
+
+
+AVAILABLE_PRESETS = [
+    "clean_mlo",
+    "classic_segment",
+    "morph_then_segment",
+    "clean_mlo_pectoral",
+]

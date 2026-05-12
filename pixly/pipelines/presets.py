@@ -1,6 +1,7 @@
 from pixly.processors.morphological_processor import MorphologicalProcessor
 from pixly.processors.segmentation_processor import SegmentationProcessor
 from pixly.processors.mlo_segmentation_processor import MLOSegmentationProcessor
+from pixly.processors.pectoral_detector_processor import PectoralDetectorProcessor
 
 def get_preset_pipeline(name: str):
     """
@@ -19,6 +20,12 @@ def get_preset_pipeline(name: str):
         return [
             MorphologicalProcessor(operation='open', kernel_size=5, iterations=1),
             SegmentationProcessor(method='otsu')
+        ]
+
+    elif name == "clean_mlo_pectoral":
+        return[
+            MorphologicalProcessor(operation='open', kernel_size=5, iterations=1),
+            PectoralDetectorProcessor()
         ]
     
     else:

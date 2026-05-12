@@ -9,7 +9,8 @@ setup(
     packages=find_packages(exclude=["tests*"]),
     install_requires=[
         'opencv-python',
-        'numpy'
+        'numpy',
+        'scikit-image'
     ],
     python_requires='>=3.8',
 )
